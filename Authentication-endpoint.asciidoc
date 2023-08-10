@@ -1,4 +1,3 @@
-= Authentication endpoint
 == Register
 Request:
 [source,http,options="nowrap"]
