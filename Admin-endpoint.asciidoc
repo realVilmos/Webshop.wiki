@@ -1,0 +1,281 @@
+= Admin endpoint
+
+As the name suggests, this endpoint is only for users with admin rights. Therefore to be able to make requests to the endpoint, you need to have a valid jwt token associated to an admin user.
+
+The endpoint will throw 401 Unauthorized if a token is not provided with the request:
+[source,http,options="nowrap"]
+----
+POST /api/admin/create-vendor HTTP/1.1
+Content-Type: application/json
+Content-Length: 216
+Host: localhost:8080
+
+{"id":null,"legalName":"vilmosdev logistics kft.","email":"example.logistrics@vilmosdev.hu","phone":"+123456789","website":"vilmosdev.hu","registrationNumber":"666666666666","bankDetails":"11111111-11111111-1111111"}
+----
+As you can see there is no Authorization header containing a bearer token, so the response is a 401 Unauthorized:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 401 Unauthorized
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 22
+
+User not authenticated
+----
+
+If the user is authenticated (having a valid bearer jwt token in the Authorization header) but not an admin:
+
+Request:
+[source,http,options="nowrap"]
+----
+POST /api/admin/create-vendor HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjozMjg4MjA2MjE4MiwiZXhwIjoxMTkyODIwNjIxODN9.TZhZypZXO_HiaA6JAN_ctQlYKMxVNVuxLJbNbS_tY0p7GjqRICDTxrQny_C8GlKiRaKIqR2tNU1K5uW4OpI7AA
+Content-Length: 216
+Host: localhost:8080
+
+{"id":null,"legalName":"vilmosdev logistics kft.","email":"example.logistrics@vilmosdev.hu","phone":"+123456789","website":"vilmosdev.hu","registrationNumber":"666666666666","bankDetails":"11111111-11111111-1111111"}
+----
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 403 Forbidden
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 50
+
+You do not have permission to access this resource
+----
+
+Here is a response if the jwt token bearer is an admin:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 31
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"message": "creation_success"}
+----
+
+== Vendor creation
+
+Request:
+[source,http,options="nowrap"]
+----
+POST /api/admin/create-vendor HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoiQWRtaW5Vc2VyIiwiaWF0IjozMjg4MjExMzk4NiwiZXhwIjoxMTkyODIxMTM5ODd9.vFnDBx0BV3sSG5TnUMWD_JiKWIo__rcJFLaDslSrSW7TY8-KN4oQqMSvDDbYSRQMPOdbHQaNSuA7-j21H9FcNg
+Content-Length: 216
+Host: localhost:8080
+
+{"id":null,"legalName":"vilmosdev logistics kft.","email":"example.logistrics@vilmosdev.hu","phone":"+123456789","website":"vilmosdev.hu","registrationNumber":"666666666666","bankDetails":"11111111-11111111-1111111"}
+----
+
+Required fields for request:
+|===
+|Path|Type|Description
+
+|`+email+`
+|`+String+`
+|The email address of the vendor
+
+|`+legalName+`
+|`+String+`
+|legal name of vendor
+
+|`+phone+`
+|`+String+`
+|Phone number of vendor
+
+|`+website+`
+|`+String+`
+|Website of vendor
+
+|`+registrationNumber+`
+|`+String+`
+|Registration number of vendor
+
+|`+bankDetails+`
+|`+String+`
+|Any details about the bank, e.g. the name of the bank, bank number, where and how to transfer, etc.
+
+|===
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 31
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"message": "creation_success"}
+----
+
+== Category creation
+
+Request:
+[source,http,options="nowrap"]
+----
+POST /api/admin/create-category HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoiQWRtaW5Vc2VyIiwiaWF0IjozMjg4MTgzMzUyMCwiZXhwIjoxMTkyODE4MzM1MjN9.TeGV0kVP_efcbeb1_iNnZj6TbsXuPw2SEYIlojcPSzdLl704Qlb6-f2W1h39m2dn2rPTw2O5geVAF0-3PZWPSw
+Content-Length: 38
+Host: localhost:8080
+
+{"name":"Electronics","parentId":null}
+----
+
+Required fields for request:
+|===
+|Path|Type|Description
+
+|`+parentId+`
+|`+Number+`
+|Can be left null. If no parents are set, it's a 'main category'. Otherwise it will be the child of the given parent
+
+|`+name+`
+|`+String+`
+|The email address of the vendor
+
+|===
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 48
+
+{"id":1,"name":"Electronics","subCategories":[]}
+----
+
+== Creating an Item
+Item creation requires an existing Vendor and a Category. We are refering to them by their IDs. Here is the required request fields:
+
+|===
+|Path|Type|Description
+
+|`+category+`
+|`+Number+`
+|The category of the item given by it's Id
+
+|`+description+`
+|`+String+`
+|The description of the item
+
+|`+originalPrice+`
+|`+Number+`
+|Current price if the item is not on sale. If the product is on sale, it will show as old price
+
+|`+onSale+`
+|`+Boolean+`
+|Indicates if the item is on sale
+
+|`+salePrice+`
+|`+Number+`
+|Can be left on null if not on sale. If on sale, this is the sale price.
+
+|`+saleEndDate+`
+|`+Array+`
+|When the sale promotion ends.
+
+|`+dimensions+`
+|`+String+`
+|The dimensions of the product. You can dynamically give this value as string.
+
+|`+manufacturer+`
+|`+String+`
+|The Manufacturer of the product.
+
+|`+name+`
+|`+String+`
+|The name of the product. This will be displayed everywhere
+
+|`+weight+`
+|`+Number+`
+|The weight of the product in grams.
+
+|`+quantityInStock+`
+|`+Number+`
+|How many we have in storage or this product.
+
+|`+images+`
+|`+Array+`
+|A list or images in base64. These will be saved in png and can be requested later separately.
+
+|`+vendor+`
+|`+Number+`
+|The vendor of the item, given by it's Id
+
+|===
+
+[source,http,options="nowrap"]
+----
+POST /api/admin/create-item HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoiQWRtaW5Vc2VyIiwiaWF0IjozMjg4MjE1ODc4MywiZXhwIjoxMTkyODIxNTg3ODV9.xmTOXcZqCZAwx-4l60mouM4hdOJTW59kxXbBoeUawymNmEVU3Es9EIw80p3RxQ8Tp992dc5_Fq2E00pwAaOLnA
+Content-Length: 280
+Host: localhost:8080
+
+{"name":"A very nice name","description":"A description","category":1,"manufacturer":"The only Manufacturer ltd.","weight":900.0,"dimensions":"90cm*80cm*70cm","quantityInStock":4,"vendor":1,"originalPrice":6990,"salePrice":6490,"saleEndDate":[2023,8,10],"images":[],"onSale":true}
+----
+
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 31
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"message": "creation_success"}
+----
