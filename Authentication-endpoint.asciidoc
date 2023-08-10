@@ -1,5 +1,4 @@
 = Authentication endpoint
-The base url for every endpoint here is  #/api/auth#
 == Register
 Request:
 [source,http,options="nowrap"]
