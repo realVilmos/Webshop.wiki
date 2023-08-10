@@ -1,4 +1,3 @@
-=== Base url for endpoints: <host>/api/auth/
 == Register
 Request:
 [source,http,options="nowrap"]
