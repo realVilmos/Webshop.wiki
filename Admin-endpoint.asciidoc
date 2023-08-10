@@ -191,7 +191,7 @@ Content-Length: 48
 {"id":1,"name":"Electronics","subCategories":[]}
 ----
 
-== Creating an Item
+== Item creation
 Item creation requires an existing Vendor and a Category. We are refering to them by their IDs. Here is the required request fields:
 
 |===
