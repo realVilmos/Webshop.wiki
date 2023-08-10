@@ -1,5 +1,3 @@
-= Admin endpoint
-
 As the name suggests, this endpoint is only for users with admin rights. Therefore to be able to make requests to the endpoint, you need to have a valid jwt token associated to an admin user.
 
 The endpoint will throw 401 Unauthorized if a token is not provided with the request:
