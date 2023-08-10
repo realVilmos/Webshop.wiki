@@ -133,8 +133,8 @@ Content-Length: 174
 
 {"user_id":1,"email":"john.doe@example.com","first_name":"John","last_name":"Doe","role":"USER","access_token":"<a_new_access_token>","refresh_token":"<a_new_refresh_token>"}
 ----
-Here we return the user details as well, for if a change has been done to any user detail,
-the user gets the updated details.
+Here we return the user details as well, because if a change has been done to any user detail,
+the user gets the updated details. Changing user data is not yet implemented, but it would make sense to invalidate the jwt token, so that the frontend has to request new tokens, and get the updated user details.
 |===
 |Path|Type|Description
 
