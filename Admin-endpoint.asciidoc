@@ -205,7 +205,7 @@ Item creation requires an existing Vendor and a Category. We are refering to the
 
 |`+originalPrice+`
 |`+Number+`
-|Current price if the item is not on sale. If the product is on sale, it will show as old price
+|Current price if the item is not on sale. If the product is on sale, the sale price should be displayed, as that will be the amount the user will be charged for
 
 |`+onSale+`
 |`+Boolean+`
