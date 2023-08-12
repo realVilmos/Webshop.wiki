@@ -1,0 +1,186 @@
+This is the item endpoint. You have the option to get pageable, list or a single items. Important to note that you can only get limited item details when getting more items than one, as for getting more items is generally to display them with minimal information.
+
+== Pagables
+
+=== Random items
+
+This endpoint exists to get randomized items. As this webshop currently doesn't collect any user behavior like what they click on, or what categories/manufacturers they like etc. This way random items can be displayed.
+
+Request:
+[source,http,options="nowrap"]
+----
+GET /api/items/random?page=0&size=3 HTTP/1.1
+Host: localhost:8080
+
+----
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Content-Length: 714
+
+{"content":[{"id":1,"imgUrl":"atomic-bomb.png","name":"Samsung Galaxy Note 7","itemPrice":{"id":1,"originalPrice":299990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false},"rating":0.0},{"id":2,"imgUrl":"hank.png","name":"Breaking bad the game","itemPrice":{"id":2,"originalPrice":6990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false},"rating":0.0}],"pageable":{"sort":{"empty":true,"sorted":false,"unsorted":true},"offset":0,"pageNumber":0,"pageSize":3,"paged":true,"unpaged":false},"last":true,"totalElements":2,"totalPages":1,"size":3,"number":0,"sort":{"empty":true,"sorted":false,"unsorted":true},"first":true,"numberOfElements":2,"empty":false}
+----
+
+See that in the request we specified the page and the size as parameters.
+
+=== Getting items by categories or manufacturers or both
+
+If the user filters by specific categories. On the /api/items endpoint you can filter down by any combinations of categories and manufacturers.
+
+Here is a simple request #by categories:#
+[source,http,options="nowrap"]
+----
+GET /api/items?page=0&size=8&category=3&category=36 HTTP/1.1
+Host: localhost:8080
+
+----
+
+At the moment there are one item in each category, therefore the response contains two items:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Content-Length: 714
+
+{"content":[{"id":1,"imgUrl":"atomic-bomb.png","name":"Samsung Galaxy Note 7","itemPrice":{"id":1,"originalPrice":299990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false},"rating":0.0},{"id":2,"imgUrl":"hank.png","name":"Breaking bad the game","itemPrice":{"id":2,"originalPrice":6990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false},"rating":0.0}],"pageable":{"sort":{"empty":true,"sorted":false,"unsorted":true},"offset":0,"pageNumber":0,"pageSize":8,"paged":true,"unpaged":false},"last":true,"totalElements":2,"totalPages":1,"size":8,"number":0,"sort":{"empty":true,"sorted":false,"unsorted":true},"first":true,"numberOfElements":2,"empty":false}
+----
+
+Or here is a request #by manufacturers:#
+[source,http,options="nowrap"]
+----
+GET /api/items?page=0&size=8&manufacturer=Samsung HTTP/1.1
+Host: localhost:8080
+
+----
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Content-Length: 518
+
+{"content":[{"id":1,"imgUrl":"atomic-bomb.png","name":"Samsung Galaxy Note 7","itemPrice":{"id":1,"originalPrice":299990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false},"rating":0.0}],"pageable":{"sort":{"empty":true,"sorted":false,"unsorted":true},"offset":0,"pageNumber":0,"pageSize":8,"paged":true,"unpaged":false},"last":true,"totalElements":1,"totalPages":1,"size":8,"number":0,"sort":{"empty":true,"sorted":false,"unsorted":true},"first":true,"numberOfElements":1,"empty":false}
+----
+
+And finnaly filtering on both, here is a request by categories and manufacturers:
+[source,http,options="nowrap"]
+----
+GET /api/items?page=0&size=8&category=3&category=33&manufacturer=Samsung HTTP/1.1
+Host: localhost:8080
+
+----
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Content-Length: 518
+
+{"content":[{"id":1,"imgUrl":"atomic-bomb.png","name":"Samsung Galaxy Note 7","itemPrice":{"id":1,"originalPrice":299990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false},"rating":0.0}],"pageable":{"sort":{"empty":true,"sorted":false,"unsorted":true},"offset":0,"pageNumber":0,"pageSize":8,"paged":true,"unpaged":false},"last":true,"totalElements":1,"totalPages":1,"size":8,"number":0,"sort":{"empty":true,"sorted":false,"unsorted":true},"first":true,"numberOfElements":1,"empty":false}
+----
+Here only one item is included, as there one item in each category, and specifying the manufacturer, filtered it down to one item.
+
+=== Getting a single item by id
+By getting an item by id, you get a more detailed response, this is useful for example when a user wants to find out more about an item.
+
+Request: api/items/<id>
+[source,http,options="nowrap"]
+----
+GET /api/items/1 HTTP/1.1
+Host: localhost:8080
+
+----
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Content-Length: 364
+
+{"id":1,"name":"Samsung Galaxy Note 7","description":"The phone that is LIT!","category":"Smartphones","manufacturer":"Samsung","imgUrl":["atomic-bomb.png"],"weight":169.0,"dimensions":"153.5 x 73.9 x 7.9 mm","quantityInStock":2,"vendor":null,"price":{"id":1,"originalPrice":299990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false}}
+----
+
+=== Getting items in a batch
+You can get multiple items by there ids
+
+Request: ids parameter with the  given ids, seperated by commas /api/items/batch?ids=1,2,3,4,...
+[source,http,options="nowrap"]
+----
+GET /api/items/batch?ids=1,2,4000000 HTTP/1.1
+Host: localhost:8080
+
+----
+In the request above there is a request for an id of 4000000. This item does not exist, so you would not get that given item. Therefore you will get all the other items, with a 206 Partial status code:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 206 Partial Content
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Content-Length: 735
+
+[{"id":1,"name":"Samsung Galaxy Note 7","description":"The phone that is LIT!","category":"Smartphones","manufacturer":"Samsung","imgUrl":["atomic-bomb.png"],"weight":169.0,"dimensions":"153.5 x 73.9 x 7.9 mm","quantityInStock":2,"vendor":null,"price":{"id":1,"originalPrice":299990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false}},{"id":2,"name":"Breaking bad the game","description":"I am the one who knocks","category":"PC Games","manufacturer":"Baking bread kft.","imgUrl":["hank.png","saul.png"],"weight":69.0,"dimensions":"10 x 11 x 12 mm","quantityInStock":40,"vendor":null,"price":{"id":2,"originalPrice":6990,"salePrice":null,"priceStartDate":"2023-08-12","saleEndDate":null,"onSale":false}}]
+----
+
+If all the items were found you get a 200 status code with the items.
+
+If none of the items were found, you get a 404 response:
+
+[source,http,options="nowrap"]
+----
+HTTP/1.1 404 Not Found
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 36
+
+None of the provided IDs were found.
+----
+
+=== Getting images for the item
+
+This endpoint also provides a resource for getting the images.
+
+Request:
+[source,http,options="nowrap"]
+----
+GET /api/items/uploads/something.jpg HTTP/1.1
+Host: localhost:8080
+
+----
+
+As this image exists, it will return a 200 status with the image. this can be displayed right away on a website e.g. <img src="http://localhost:8080/api/items/uploads/something.jpg">
+
+If the image is not found, you will get a 404 back:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 404 Not Found
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 20
+
+Could not find image
+----
