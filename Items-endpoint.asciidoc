@@ -96,6 +96,7 @@ Content-Length: 518
 ----
 Here only one item is included, as there one item in each category, and specifying the manufacturer, filtered it down to one item.
 
+== Raw
 === Getting a single item by id
 By getting an item by id, you get a more detailed response, this is useful for example when a user wants to find out more about an item.
 
