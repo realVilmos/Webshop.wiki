@@ -1,0 +1,207 @@
+== Getting most user details
+
+You can make a request to get-details endpoint to get most of the user data that is in the database like all the addresses, billing addresses, payments.
+
+[source,http,options="nowrap"]
+----
+GET /api/user/get-details HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxODI5ODQyMTc4OTEsImV4cCI6MjY5Mzg0MjE3ODkzfQ.qigT1aUOv5yY4xvIutty9owP7bU0XKavfwNO9_yd1cYGQvqNTmNnPFNgFWW6stcylznev9NN8FDnnOdyoOuQoQ
+Host: localhost:8080
+
+----
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 551
+
+{"id":2,"firstname":"John","lastname":"Doe","email":"nonAdminUser","role":"USER","addresses":[{"id":2,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"},{"id":3,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"}],"billingAddresses":[{"id":2,"address":{"id":2,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"},"companyName":"Yes","taxNumber":"1234512345"}],"payments":[]}
+----
+
+== Shipping addresses
+
+=== Posting the shipping address
+
+**Note that creating a billing address automatically creates a shipping address**
+
+Request:
+[source,http,options="nowrap"]
+----
+POST /api/user/add-shipping-address HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxODI5ODQyMTc4OTEsImV4cCI6MjY5Mzg0MjE3ODkzfQ.qigT1aUOv5yY4xvIutty9owP7bU0XKavfwNO9_yd1cYGQvqNTmNnPFNgFWW6stcylznev9NN8FDnnOdyoOuQoQ
+Content-Length: 147
+Host: localhost:8080
+
+{"county":"Baranya","postalCode":6789,"city":"Pécs","street":"Napfény utca 21.","phoneNumber":"+12345678910","companyName":null,"taxNumber":null}
+----
+
+Required fields:
+
+|===
+|Path|Type
+
+|`+county+`
+|`+String+`
+
+|`+postalCode+`
+|`+Number+`
+
+|`+Street+`
+|`+String+`
+
+|`+Phone number+`
+|`+String+`
+
+|===
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 118
+
+{"id":3,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"}
+----
+
+=== Getting the shipping addresses
+
+Request:
+
+[source,http,options="nowrap"]
+----
+GET /api/user/shipping-addresses HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxODI5ODQyMTc4OTEsImV4cCI6MjY5Mzg0MjE3ODkzfQ.qigT1aUOv5yY4xvIutty9owP7bU0XKavfwNO9_yd1cYGQvqNTmNnPFNgFWW6stcylznev9NN8FDnnOdyoOuQoQ
+Host: localhost:8080
+
+----
+
+Response: All the shipping addresses associated with the user
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 239
+
+[{"id":2,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"},{"id":3,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"}]
+----
+
+== Posting the billing addresses
+
+You need the following fields to create a billing address:
+
+|===
+|Path|Type
+
+|`+county+`
+|`+String+`
+
+|`+postalCode+`
+|`+Number+`
+
+|`+Street+`
+|`+String+`
+
+|`+Phone number+`
+|`+String+`
+
+|`+Company name+`
+|`+String+`
+
+|`+Tax number+`
+|`+String+`
+
+|===
+
+Request:
+
+[source,http,options="nowrap"]
+----
+POST /api/user/add-billing-address HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxODI5ODQyMTc4OTEsImV4cCI6MjY5Mzg0MjE3ODkzfQ.qigT1aUOv5yY4xvIutty9owP7bU0XKavfwNO9_yd1cYGQvqNTmNnPFNgFWW6stcylznev9NN8FDnnOdyoOuQoQ
+Content-Length: 156
+Host: localhost:8080
+
+{"county":"Baranya","postalCode":6789,"city":"Pécs","street":"Napfény utca 21.","phoneNumber":"+12345678910","companyName":"Yes","taxNumber":"1234512345"}
+----
+
+Response:
+
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 182
+
+{"id":2,"address":{"id":2,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"},"companyName":"Yes","taxNumber":"1234512345"}
+----
+
+== Getting billing addresses
+
+Request:
+
+[source,http,options="nowrap"]
+----
+GET /api/user/billing-addresses HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxODI5ODQyMTc4OTEsImV4cCI6MjY5Mzg0MjE3ODkzfQ.qigT1aUOv5yY4xvIutty9owP7bU0XKavfwNO9_yd1cYGQvqNTmNnPFNgFWW6stcylznev9NN8FDnnOdyoOuQoQ
+Host: localhost:8080
+
+----
+
+Response: All the billing addresses associated with the user
+
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 184
+
+[{"id":2,"address":{"id":2,"county":"Baranya","city":"Pécs","postalCode":6789,"street":"Napfény utca 21.","phoneNumber":"+12345678910"},"companyName":"Yes","taxNumber":"1234512345"}]
+----
