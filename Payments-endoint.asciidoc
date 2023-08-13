@@ -1,0 +1,92 @@
+== Creating payments
+
+Creating payments is done via Charge Requests:
+
+Required fields for request:
+|===
+|Path|Type|Description
+
+|`+itemQuantities+`
+|`+Map<Long, Integer>+`
+|Keys are the Item ids, and values are the quantities of the given item.
+
+|`+billingAddressId+`
+|`+Number+`
+|Id of the chosen billing address
+
+|`+shippingAddressId+`
+|`+Number+`
+|Id of the chosen shopping address
+
+|===
+
+Request:
+[source,http,options="nowrap"]
+----
+POST /api/payment/create-payment-intent HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxNzQxNzE1NTU1MTMsImV4cCI6MjYwNTcxNTU1NTE1fQ.fHWWLk1jyDo0gQNQydaHg_aQ7jqqssyIePS6T9X_ZdZQzXbxs073j5cT2kau6p-sHvpBwVwQ6ALxL_6cG86TsQ
+Content-Length: 69
+Host: localhost:8080
+
+{"itemQuantities":{"1":2},"billingAddressId":1,"shippingAddressId":1}
+----
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 185
+
+{"client_secret":"pi_3Neb6sB88r1A0tIW0wIeyhHe_secret_gmt1Kxg5vxR5mkX61UKv7w959","amount":59998000,"currency":"huf","status":"requires_payment_method","id":"pi_3Neb6sB88r1A0tIW0wIeyhHe"}
+----
+
+With the client secret and a Stripe library, the purchase can be finalized. After the finalization, Stripe sends the response to both the frontend via a response and to a webhook here. You need to set up the webhook to /api/payment/stripe-webhooks in order to update the status of the payments.
+
+== Getting the payment reference
+There are three states a payment can have:
+
+* PENDING
+* SUCCESS
+* FAIL
+
+Initially it is PENDING, and when the webhook is called, it is updated accordingly.
+Here is how you can get an example payment reference. The PaymentIntent's id is used for this.
+
+The user must be authenticated to access their payment references.
+[source,http,options="nowrap"]
+----
+GET /api/payment/get-payment-reference?intentId=pi_3Neb6sB88r1A0tIW0wIeyhHe HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxNzQxNzE1NTU1MTMsImV4cCI6MjYwNTcxNTU1NTE1fQ.fHWWLk1jyDo0gQNQydaHg_aQ7jqqssyIePS6T9X_ZdZQzXbxs073j5cT2kau6p-sHvpBwVwQ6ALxL_6cG86TsQ
+Host: localhost:8080
+
+----
+
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 552
+
+{"paymentReference":"2963f647-0f05-4ef8-a946-4ea846c9cad5","billingAddress":{"id":1,"address":{"id":1,"county":"Baranya","city":"Pécs","postalCode":9999,"street":"Szép utca 12/A","phoneNumber":"+12345678910"},"companyName":"Vilmosdev ltd","taxNumber":"12345678910"},"address":{"id":1,"county":"Baranya","city":"Pécs","postalCode":9999,"street":"Szép utca 12/A","phoneNumber":"+12345678910"},"items":[{"id":1,"quantity":2}],"paymentMethod":"CARD","errorMessage":null,"createdDate":"2023-08-13T12:05:44.114772","totalPrice":599980.0,"currency":"HUF","status":"PENDING"}
+----
