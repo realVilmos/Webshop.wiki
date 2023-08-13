@@ -1,7 +1,5 @@
-== Categories
-
 *Creating categories is found in the Admin section*
-
+== Getting all the categories (for listing)
 You can get all the categories by requesting main-categories:
 [source,http,options="nowrap"]
 ----
@@ -21,7 +19,9 @@ Content-Length: 2387
 [{"id":1,"name":"Electronics","subCategories":[{"id":2,"name":"Mobile Phones","subCategories":[{"id":3,"name":"Smartphones","subCategories":[]},{"id":4,"name":"Feature Phones","subCategories":[]}]},{"id":5,"name":"TV & Home Entertainment","subCategories":[{"id":6,"name":"LED TVs","subCategories":[]},{"id":7,"name":"Home Theaters","subCategories":[]}]}]},{"id":8,"name":"Fashion","subCategories":[{"id":9,"name":"Men","subCategories":[{"id":10,"name":"Shirts","subCategories":[]},{"id":11,"name":"Pants","subCategories":[]}]},{"id":12,"name":"Women","subCategories":[{"id":13,"name":"Dresses","subCategories":[]},{"id":14,"name":"Skirts","subCategories":[]}]}]},{"id":15,"name":"Home & Living","subCategories":[{"id":19,"name":"Kitchen Appliances","subCategories":[{"id":20,"name":"Blenders","subCategories":[]},{"id":21,"name":"Microwaves","subCategories":[]}]},{"id":16,"name":"Furniture","subCategories":[{"id":17,"name":"Chairs","subCategories":[]},{"id":18,"name":"Tables","subCategories":[]}]}]},{"id":22,"name":"Pets","subCategories":[{"id":23,"name":"Dogs","subCategories":[{"id":24,"name":"Food","subCategories":[]}]},{"id":25,"name":"Cats","subCategories":[{"id":26,"name":"Litter","subCategories":[]}]},{"id":27,"name":"Fish","subCategories":[{"id":28,"name":"Tanks","subCategories":[]}]}]},{"id":29,"name":"Books & Stationery","subCategories":[{"id":30,"name":"Fiction","subCategories":[]},{"id":31,"name":"Non-Fiction","subCategories":[]},{"id":32,"name":"Office Supplies","subCategories":[{"id":33,"name":"Notebooks","subCategories":[]},{"id":34,"name":"Pens & Pencils","subCategories":[]}]}]},{"id":35,"name":"Games","subCategories":[{"id":36,"name":"PC Games","subCategories":[]},{"id":37,"name":"Console Games","subCategories":[{"id":38,"name":"PlayStation Games","subCategories":[]},{"id":39,"name":"Xbox Games","subCategories":[]}]},{"id":40,"name":"Accessories","subCategories":[{"id":41,"name":"Gamepads","subCategories":[]},{"id":42,"name":"Headsets","subCategories":[]}]}]},{"id":43,"name":"Beauty & Personal Care","subCategories":[{"id":50,"name":"Haircare","subCategories":[]},{"id":44,"name":"Makeup","subCategories":[{"id":45,"name":"Lipstick","subCategories":[]},{"id":46,"name":"Mascara","subCategories":[]}]},{"id":47,"name":"Skincare","subCategories":[{"id":49,"name":"Cleansers","subCategories":[]},{"id":48,"name":"Moisturizers","subCategories":[]}]}]}]
 ----
 
-You can also get a either category by id and their subcategories:
+== Getting specific categories
+
+You can also get a category by id and their subcategories:
 [source,http,options="nowrap"]
 ----
 GET /api/items/category/2 HTTP/1.1
