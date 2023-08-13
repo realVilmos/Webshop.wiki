@@ -1,5 +1,7 @@
 *Creating categories is found in the Admin section*
+
 == Getting all the categories (for listing)
+
 You can get all the categories by requesting main-categories:
 [source,http,options="nowrap"]
 ----
