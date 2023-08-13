@@ -1,4 +1,4 @@
-*Creating categories is found in the Admin section*
+*Creating categories is found in the https://github.com/realVilmos/Webshop/wiki/Admin-endpoint#category-creation[Admin section]*
 
 == Getting all the categories (for listing)
 
