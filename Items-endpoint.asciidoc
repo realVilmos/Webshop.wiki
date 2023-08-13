@@ -185,3 +185,14 @@ Content-Length: 20
 
 Could not find image
 ----
+== Categories
+You can get all the categories by requesting main-categories:
+include::target/generated-snippets/Category/main-categories/http-request.adoc[]
+include::target/generated-snippets/Category/main-categories/http-response.adoc[]
+
+You can also get a either category by id and their subcategories:
+include::target/generated-snippets/Category/gettingACategory/http-request.adoc[]
+include::target/generated-snippets/Category/gettingACategory/http-response.adoc[]
+
+If a category doesn't exist, you will get a 404:
+include::target/generated-snippets/Category/gettingACategoryNotFound/http-response.adoc[]
