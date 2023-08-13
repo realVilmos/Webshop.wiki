@@ -188,6 +188,7 @@ Could not find image
 
 == Reviews
 
+=== Writing a review
 Users to write a review, they have to be authenticated or else they will get 401 status error
 
 Request:
@@ -219,6 +220,8 @@ X-Frame-Options: DENY
 
 {"message": "creation_successful"}
 ----
+
+=== Getting reviews pageable
 
 Here is how you can get a pagable of item reviews:
 [source,http,options="nowrap"]
