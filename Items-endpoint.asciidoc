@@ -185,14 +185,63 @@ Content-Length: 20
 
 Could not find image
 ----
-== Categories
-You can get all the categories by requesting main-categories:
-include::target/generated-snippets/Category/main-categories/http-request.adoc[]
-include::target/generated-snippets/Category/main-categories/http-response.adoc[]
 
-You can also get a either category by id and their subcategories:
-include::target/generated-snippets/Category/gettingACategory/http-request.adoc[]
-include::target/generated-snippets/Category/gettingACategory/http-response.adoc[]
+== Reviews
 
-If a category doesn't exist, you will get a 404:
-include::target/generated-snippets/Category/gettingACategoryNotFound/http-response.adoc[]
+Users to write a review, they have to be authenticated or else they will get 401 status error
+
+Request:
+[source,http,options="nowrap"]
+----
+POST /api/items/1/reviews HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJ0b2tlbl90eXBlIjoiQUNDRVNTX1RPS0VOIiwic3ViIjoibm9uQWRtaW5Vc2VyIiwiaWF0IjoxNjc1NzAwNDMzMTYsImV4cCI6MjUzOTcwMDQzMzE4fQ.FxiUphiszacW8bwkSn7MqHPh2CPK9Hy1svHJFRucEYzYH7vYaZxb2act_7R0-5Qe6Tqn4ZvvDHh8Misn2KglCQ
+Content-Length: 69
+Host: localhost:8080
+
+{"id":null,"rating":5,"comment":"I liked the boom","reviewDate":null}
+----
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: text/plain;charset=UTF-8
+Content-Length: 34
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+
+{"message": "creation_successful"}
+----
+
+Here is how you can get a pagable of item reviews:
+[source,http,options="nowrap"]
+----
+GET /api/items/1/reviews?page=0&size=6 HTTP/1.1
+Host: localhost:8080
+
+----
+Response:
+[source,http,options="nowrap"]
+----
+HTTP/1.1 200 OK
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 398
+
+{"content":[{"id":1,"rating":5,"comment":"The best bomb ever created","reviewDate":"2023-08-13"}],"pageable":{"sort":{"empty":true,"sorted":false,"unsorted":true},"offset":0,"pageSize":6,"pageNumber":0,"paged":true,"unpaged":false},"totalElements":1,"totalPages":1,"last":true,"size":6,"number":0,"sort":{"empty":true,"sorted":false,"unsorted":true},"numberOfElements":1,"first":true,"empty":false}
+----
